@@ -86,9 +86,12 @@ export default function App() {
             {messages.map((m, i) => (
               <div
                 key={i}
-                className="mb-2 text-gray-800 text-lg flex items-start"
+                className="mb-2 text-gray-800 text-lg flex flex-col items-start"
               >
-                <strong className="text-blue-600 mr-1">{m.user}:</strong>
+                <div className="flex items-center gap-2">
+                  <strong className="text-blue-600">{m.user}</strong>
+                  <p className="text-xs text-gray-500 mt-1">{new Date(m.ts).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit",})}</p>
+                </div>
                 <span>{m.text}</span>
               </div>
             ))}
